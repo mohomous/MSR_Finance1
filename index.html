@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MSR Finance – Expert financial advisory services in The Netherlands. Mortgage, insurance, tax, and financial planning." />
+  <meta name="keywords" content="MSR Finance, mortgage, financial advisor, Netherlands, hypotheek, verzekering, belastingadvies" />
+  <meta name="author" content="MSR Finance" />
+  <meta property="og:title" content="MSR Finance" />
+  <meta property="og:description" content="Expert financial services – mortgage, insurance, tax advisory." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://msrfinance.nl" />
+  <title>MSR Finance – Financial Advisory</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="css/img/Logo/Pngs/Logo-01.png" />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Arabic font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="lang-en">
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="navbar__logo" aria-label="MSR Finance Home">
+        <img src="css/img/Logo/Pngs/Logo-07.png" alt="MSR Finance Logo" class="logo-light" />
+        <img src="css/img/Logo/Pngs/Logo-02.png" alt="MSR Finance Logo" class="logo-dark" />
+      </a>
+
+      <nav class="navbar__links" id="navLinks" role="navigation" aria-label="Main navigation">
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#calculator" data-i18n="nav_calculator">Calculator</a>
+        <a href="#booking" data-i18n="nav_booking">Book Appointment</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="en" aria-label="English">EN</button>
+          <button class="lang-btn" data-lang="nl" aria-label="Nederlands">NL</button>
+          <button class="lang-btn" data-lang="ar" aria-label="عربي">AR</button>
+        </div>
+
+        <a href="#booking" class="btn btn--primary btn--sm" data-i18n="nav_cta">Book Now</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__inner">
+      <div class="hero__content" data-aos="fade-up">
+        <div class="hero__badge" data-i18n="hero_badge">Financial Experts</div>
+        <h1 class="hero__title">
+          <span data-i18n="hero_title_1">Your Trusted</span>
+          <span class="accent" data-i18n="hero_title_2">Financial Partner</span>
+          <span data-i18n="hero_title_3">in the Netherlands</span>
+        </h1>
+        <p class="hero__subtitle" data-i18n="hero_subtitle">
+          Expert advice on mortgages, insurance, tax planning, and financial growth — tailored to your unique needs.
+        </p>
+        <div class="hero__ctas">
+          <a href="#booking" class="btn btn--primary btn--lg" data-i18n="hero_cta1">Book Free Consultation</a>
+          <a href="#services" class="btn btn--outline btn--lg" data-i18n="hero_cta2">Our Services</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__num">500+</span>
+            <span class="stat__label" data-i18n="stat_clients">Happy Clients</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">10+</span>
+            <span class="stat__label" data-i18n="stat_years">Years Experience</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">98%</span>
+            <span class="stat__label" data-i18n="stat_satisfaction">Satisfaction Rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__visual" data-aos="fade-left" data-aos-delay="200">
+        <div class="hero__card hero__card--main">
+          <img src="css/img/Logo/Pngs/Logo-01.png" alt="MSR Finance" class="hero__logo-card" />
+        </div>
+        <div class="hero__card hero__card--float hero__card--float1">
+          <span class="card-icon">🏠</span>
+          <span data-i18n="float_mortgage">Mortgage Advisory</span>
+        </div>
+        <div class="hero__card hero__card--float hero__card--float2">
+          <span class="card-icon">📊</span>
+          <span data-i18n="float_tax">Tax Planning</span>
+        </div>
+        <div class="hero__card hero__card--float hero__card--float3">
+          <span class="card-icon">🛡️</span>
+          <span data-i18n="float_insurance">Insurance</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <a href="#services" aria-label="Scroll down">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge" data-i18n="services_badge">What We Offer</div>
+        <h2 class="section-title" data-i18n="services_title">Our Financial Services</h2>
+        <p class="section-subtitle" data-i18n="services_subtitle">Comprehensive financial solutions crafted for individuals, families, and businesses.</p>
+      </div>
+      <div class="services__grid">
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#F07B28" fill-opacity=".12"/><path d="M8 36l8-10 8 6 8-14 8 10" stroke="#F07B28" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 40h36" stroke="#F07B28" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="svc1_title">Mortgage Advisory</h3>
+          <p data-i18n="svc1_desc">Navigate the Dutch mortgage market with confidence. We find the best rates and terms tailored to your financial situation.</p>
+          <ul class="service-card__list">
+            <li data-i18n="svc1_f1">First-time buyer guidance</li>
+            <li data-i18n="svc1_f2">Refinancing & remortgaging</li>
+            <li data-i18n="svc1_f3">Investment property mortgages</li>
+          </ul>
+          <a href="#booking" class="btn btn--outline btn--sm service-card__cta" data-i18n="svc_cta">Book Consultation →</a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1a1f5e" fill-opacity=".1"/><circle cx="24" cy="20" r="8" stroke="#1a1f5e" stroke-width="2.5"/><path d="M10 42c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#1a1f5e" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="svc2_title">Personal Financial Planning</h3>
+          <p data-i18n="svc2_desc">Build your financial future with customized plans that align with your life goals, assets, and income.</p>
+          <ul class="service-card__list">
+            <li data-i18n="svc2_f1">Retirement planning</li>
+            <li data-i18n="svc2_f2">Savings & investments</li>
+            <li data-i18n="svc2_f3">Financial health check</li>
+          </ul>
+          <a href="#booking" class="btn btn--outline btn--sm service-card__cta" data-i18n="svc_cta">Book Consultation →</a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#F07B28" fill-opacity=".12"/><rect x="10" y="14" width="28" height="20" rx="4" stroke="#F07B28" stroke-width="2.5"/><path d="M14 22h20M14 27h12" stroke="#F07B28" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="svc3_title">Tax Advisory</h3>
+          <p data-i18n="svc3_desc">Maximize your tax benefits and ensure compliance with Dutch tax regulations. We handle the complexity so you don't have to.</p>
+          <ul class="service-card__list">
+            <li data-i18n="svc3_f1">Annual tax returns</li>
+            <li data-i18n="svc3_f2">Tax optimization strategies</li>
+            <li data-i18n="svc3_f3">Box 1, 2, 3 planning</li>
+          </ul>
+          <a href="#booking" class="btn btn--outline btn--sm service-card__cta" data-i18n="svc_cta">Book Consultation →</a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#1a1f5e" fill-opacity=".1"/><path d="M24 10v28M14 20h20M14 28h20" stroke="#1a1f5e" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="svc4_title">Insurance Solutions</h3>
+          <p data-i18n="svc4_desc">From life insurance to disability cover, we ensure you and your family are protected against life's uncertainties.</p>
+          <ul class="service-card__list">
+            <li data-i18n="svc4_f1">Life & term insurance</li>
+            <li data-i18n="svc4_f2">Disability insurance (AOV)</li>
+            <li data-i18n="svc4_f3">Home & contents insurance</li>
+          </ul>
+          <a href="#booking" class="btn btn--outline btn--sm service-card__cta" data-i18n="svc_cta">Book Consultation →</a>
+        </div>
+
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="12" fill="#F07B28" fill-opacity=".12"/><path d="M16 32V20a2 2 0 012-2h12a2 2 0 012 2v12" stroke="#F07B28" stroke-width="2.5" stroke-linecap="round"/><path d="M10 32h28" stroke="#F07B28" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 data-i18n="svc5_title">Business Finance</h3>
+          <p data-i18n="svc5_desc">Expert financial structuring for entrepreneurs and SMEs — from startup financing to business succession planning.</p>
+          <ul class="service-card__list">
+            <li data-i18n="svc5_f1">Business loans & financing</li>
+            <li data-i18n="svc5_f2">ZZP financial planning</li>
+            <li data-i18n="svc5_f3">Company insurance packages</li>
+          </ul>
+          <a href="#booking" class="btn btn--outline btn--sm service-card__cta" data-i18n="svc_cta">Book Consultation →</a>
+        </div>
+
+        <div class="service-card service-card--cta" data-aos="fade-up" data-aos-delay="200">
+          <div class="service-card__cta-inner">
+            <img src="css/img/Logo/Pngs/Logo-07.png" alt="MSR Finance" />
+            <h3 data-i18n="svc6_title">Not sure where to start?</h3>
+            <p data-i18n="svc6_desc">Book a free 30-minute consultation and we'll guide you to the right solution.</p>
+            <a href="#booking" class="btn btn--primary btn--md" data-i18n="svc6_cta">Get Free Advice</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CALCULATOR ========== -->
+  <section class="calculator" id="calculator">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge" data-i18n="calc_badge">Smart Tool</div>
+        <h2 class="section-title" data-i18n="calc_title">Financial Calculator</h2>
+        <p class="section-subtitle" data-i18n="calc_subtitle">Quickly estimate your mortgage, monthly payments, or maximum borrowing capacity.</p>
+      </div>
+
+      <div class="calculator__wrapper" data-aos="fade-up" data-aos-delay="100">
+        <!-- Tab Switcher -->
+        <div class="calc-tabs" role="tablist">
+          <button class="calc-tab active" role="tab" data-tab="mortgage" data-i18n="calc_tab_mortgage">Mortgage</button>
+          <button class="calc-tab" role="tab" data-tab="max-mortgage" data-i18n="calc_tab_max">Max Mortgage</button>
+          <button class="calc-tab" role="tab" data-tab="savings" data-i18n="calc_tab_savings">Savings Goal</button>
+        </div>
+
+        <!-- Mortgage Calculator -->
+        <div class="calc-panel active" id="calc-mortgage" role="tabpanel">
+          <div class="calc-form">
+            <div class="calc-group">
+              <label data-i18n="calc_loan_amount">Loan Amount (€)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="loanAmount" min="50000" max="1000000" step="5000" value="300000" />
+                <div class="calc-input-row">
+                  <span class="calc-unit">€</span>
+                  <input type="number" id="loanAmountNum" value="300000" min="50000" max="1000000" />
+                </div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label data-i18n="calc_interest">Interest Rate (%)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="interestRate" min="1" max="10" step="0.1" value="4.5" />
+                <div class="calc-input-row">
+                  <input type="number" id="interestRateNum" value="4.5" min="1" max="10" step="0.1" />
+                  <span class="calc-unit">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label data-i18n="calc_term">Loan Term (Years)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="loanTerm" min="5" max="30" step="1" value="30" />
+                <div class="calc-input-row">
+                  <input type="number" id="loanTermNum" value="30" min="5" max="30" />
+                  <span class="calc-unit" data-i18n="calc_years">yr</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result__card">
+              <div class="calc-result__label" data-i18n="calc_monthly">Monthly Payment</div>
+              <div class="calc-result__value" id="monthlyPayment">€ 0</div>
+            </div>
+            <div class="calc-result__card">
+              <div class="calc-result__label" data-i18n="calc_total">Total Payment</div>
+              <div class="calc-result__value" id="totalPayment">€ 0</div>
+            </div>
+            <div class="calc-result__card">
+              <div class="calc-result__label" data-i18n="calc_total_interest">Total Interest</div>
+              <div class="calc-result__value" id="totalInterest">€ 0</div>
+            </div>
+            <a href="#booking" class="btn btn--primary btn--md calc-result__cta" data-i18n="calc_cta">Discuss with Expert</a>
+          </div>
+        </div>
+
+        <!-- Max Mortgage Calculator -->
+        <div class="calc-panel" id="calc-max-mortgage" role="tabpanel">
+          <div class="calc-form">
+            <div class="calc-group">
+              <label data-i18n="calc_gross_income">Annual Gross Income (€)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="grossIncome" min="20000" max="300000" step="1000" value="60000" />
+                <div class="calc-input-row">
+                  <span class="calc-unit">€</span>
+                  <input type="number" id="grossIncomeNum" value="60000" min="20000" max="300000" />
+                </div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label data-i18n="calc_partner_income">Partner Income (€, optional)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="partnerIncome" min="0" max="300000" step="1000" value="0" />
+                <div class="calc-input-row">
+                  <span class="calc-unit">€</span>
+                  <input type="number" id="partnerIncomeNum" value="0" min="0" max="300000" />
+                </div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label data-i18n="calc_existing_debt">Monthly Existing Debts (€)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="existingDebt" min="0" max="5000" step="50" value="0" />
+                <div class="calc-input-row">
+                  <span class="calc-unit">€</span>
+                  <input type="number" id="existingDebtNum" value="0" min="0" max="5000" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result__card calc-result__card--large">
+              <div class="calc-result__label" data-i18n="calc_max_mortgage_label">Estimated Max Mortgage</div>
+              <div class="calc-result__value" id="maxMortgageResult">€ 0</div>
+            </div>
+            <div class="calc-result__card">
+              <div class="calc-result__label" data-i18n="calc_est_monthly">Est. Monthly Payment</div>
+              <div class="calc-result__value" id="maxMortgageMonthly">€ 0</div>
+            </div>
+            <a href="#booking" class="btn btn--primary btn--md calc-result__cta" data-i18n="calc_cta">Discuss with Expert</a>
+          </div>
+        </div>
+
+        <!-- Savings Goal Calculator -->
+        <div class="calc-panel" id="calc-savings" role="tabpanel">
+          <div class="calc-form">
+            <div class="calc-group">
+              <label data-i18n="calc_savings_goal">Savings Goal (€)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="savingsGoal" min="1000" max="500000" step="1000" value="50000" />
+                <div class="calc-input-row">
+                  <span class="calc-unit">€</span>
+                  <input type="number" id="savingsGoalNum" value="50000" min="1000" max="500000" />
+                </div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label data-i18n="calc_initial_savings">Initial Savings (€)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="initialSavings" min="0" max="200000" step="500" value="5000" />
+                <div class="calc-input-row">
+                  <span class="calc-unit">€</span>
+                  <input type="number" id="initialSavingsNum" value="5000" min="0" max="200000" />
+                </div>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label data-i18n="calc_savings_rate">Annual Return (%)</label>
+              <div class="calc-input-wrap">
+                <input type="range" id="savingsRate" min="0.5" max="12" step="0.1" value="3" />
+                <div class="calc-input-row">
+                  <input type="number" id="savingsRateNum" value="3" min="0.5" max="12" step="0.1" />
+                  <span class="calc-unit">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="calc-result">
+            <div class="calc-result__card">
+              <div class="calc-result__label" data-i18n="calc_monthly_savings">Monthly Savings Needed</div>
+              <div class="calc-result__value" id="monthlySavingsNeeded">€ 0</div>
+            </div>
+            <div class="calc-result__card">
+              <div class="calc-result__label" data-i18n="calc_time_to_goal">Time to Goal</div>
+              <div class="calc-result__value" id="timeToGoal">0 yr</div>
+            </div>
+            <a href="#booking" class="btn btn--primary btn--md calc-result__cta" data-i18n="calc_cta">Discuss with Expert</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING ========== -->
+  <section class="booking" id="booking">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge" data-i18n="booking_badge">Get Started</div>
+        <h2 class="section-title" data-i18n="booking_title">Book an Appointment</h2>
+        <p class="section-subtitle" data-i18n="booking_subtitle">Choose a convenient time and we'll get back to you within 24 hours.</p>
+      </div>
+
+      <div class="booking__wrapper" data-aos="fade-up" data-aos-delay="100">
+        <!-- Step Indicator -->
+        <div class="booking-steps">
+          <div class="booking-step active" data-step="1">
+            <div class="booking-step__num">1</div>
+            <div class="booking-step__label" data-i18n="step1">Your Details</div>
+          </div>
+          <div class="booking-step__connector"></div>
+          <div class="booking-step" data-step="2">
+            <div class="booking-step__num">2</div>
+            <div class="booking-step__label" data-i18n="step2">Select Date & Time</div>
+          </div>
+          <div class="booking-step__connector"></div>
+          <div class="booking-step" data-step="3">
+            <div class="booking-step__num">3</div>
+            <div class="booking-step__label" data-i18n="step3">Confirm</div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+
+          <!-- STEP 1: Personal Details -->
+          <div class="form-step active" id="formStep1">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName" data-i18n="form_name">Full Name *</label>
+                <input type="text" id="clientName" name="clientName" placeholder="Ahmed Mansour" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="clientEmail" data-i18n="form_email">Email Address *</label>
+                <input type="email" id="clientEmail" name="clientEmail" placeholder="info@email.com" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientPhone" data-i18n="form_phone">Phone Number *</label>
+                <input type="tel" id="clientPhone" name="clientPhone" placeholder="+316 2223 8329" required autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="clientTopic" data-i18n="form_topic">Topic *</label>
+                <select id="clientTopic" name="clientTopic" required>
+                  <option value="" data-i18n="form_topic_placeholder">Select a topic...</option>
+                  <option value="mortgage" data-i18n="form_topic_mortgage">Mortgage Advisory</option>
+                  <option value="financial-planning" data-i18n="form_topic_planning">Personal Financial Planning</option>
+                  <option value="tax" data-i18n="form_topic_tax">Tax Advisory</option>
+                  <option value="insurance" data-i18n="form_topic_insurance">Insurance</option>
+                  <option value="business" data-i18n="form_topic_business">Business Finance</option>
+                  <option value="other" data-i18n="form_topic_other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="clientMessage" data-i18n="form_message">Additional Information</label>
+              <textarea id="clientMessage" name="clientMessage" rows="3" placeholder="Tell us briefly about your situation..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn--primary btn--lg" id="nextStep1" data-i18n="form_next">Next Step →</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Date & Time -->
+          <div class="form-step" id="formStep2">
+            <div class="booking-calendar-wrapper">
+              <div class="booking-calendar" id="bookingCalendar">
+                <div class="calendar-header">
+                  <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button>
+                  <div class="cal-title" id="calTitle"></div>
+                  <button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button>
+                </div>
+                <div class="calendar-weekdays" id="calWeekdays"></div>
+                <div class="calendar-days" id="calDays"></div>
+              </div>
+              <div class="booking-slots" id="bookingSlots">
+                <div class="slots-placeholder" data-i18n="slots_placeholder">← Select a date to view available times</div>
+              </div>
+            </div>
+            <div class="form-actions form-actions--between">
+              <button type="button" class="btn btn--outline btn--lg" id="prevStep2" data-i18n="form_back">← Back</button>
+              <button type="button" class="btn btn--primary btn--lg" id="nextStep2" data-i18n="form_next" disabled>Next →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Confirm & Send -->
+          <div class="form-step" id="formStep3">
+            <div class="booking-summary">
+              <h3 data-i18n="summary_title">Booking Summary</h3>
+              <div class="summary-grid">
+                <div class="summary-item">
+                  <span class="summary-label" data-i18n="summary_name">Name</span>
+                  <span class="summary-value" id="summaryName"></span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label" data-i18n="summary_email">Email</span>
+                  <span class="summary-value" id="summaryEmail"></span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label" data-i18n="summary_phone">Phone</span>
+                  <span class="summary-value" id="summaryPhone"></span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label" data-i18n="summary_topic">Topic</span>
+                  <span class="summary-value" id="summaryTopic"></span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label" data-i18n="summary_datetime">Date & Time</span>
+                  <span class="summary-value" id="summaryDateTime"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-channel">
+              <h4 data-i18n="channel_title">How would you like to send your booking?</h4>
+              <div class="channel-options">
+                <label class="channel-option">
+                  <input type="radio" name="bookingChannel" value="whatsapp" checked />
+                  <div class="channel-option__card">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span>WhatsApp</span>
+                  </div>
+                </label>
+                <label class="channel-option">
+                  <input type="radio" name="bookingChannel" value="email" />
+                  <div class="channel-option__card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <span>Email</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions form-actions--between">
+              <button type="button" class="btn btn--outline btn--lg" id="prevStep3" data-i18n="form_back">← Back</button>
+              <button type="submit" class="btn btn--primary btn--lg" id="submitBooking" data-i18n="form_submit">Submit Booking</button>
+            </div>
+          </div>
+
+          <!-- SUCCESS STATE -->
+          <div class="form-step" id="formSuccess">
+            <div class="booking-success">
+
+              <!-- أيقونة النجاح مع أنيميشن -->
+              <div class="success-icon">
+                <svg viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="40" fill="#F07B28" fill-opacity=".1"/>
+                  <circle cx="40" cy="40" r="30" fill="#F07B28" fill-opacity=".15"/>
+                  <circle cx="40" cy="40" r="22" fill="#F07B28"/>
+                  <path d="M28 40l8 8 16-16" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <h3 data-i18n="success_title">Booking Request Sent!</h3>
+              <p data-i18n="success_msg">Thank you! We've received your booking request and will confirm within 24 hours.</p>
+
+              <!-- ملخص بيانات الحجز -->
+              <div class="success-summary">
+                <div class="success-summary__row">
+                  <span data-i18n="summary_name">Name</span>
+                  <strong id="successName"></strong>
+                </div>
+                <div class="success-summary__row">
+                  <span data-i18n="summary_topic">Topic</span>
+                  <strong id="successTopic"></strong>
+                </div>
+                <div class="success-summary__row">
+                  <span data-i18n="summary_datetime">Date &amp; Time</span>
+                  <strong id="successDate"></strong>
+                </div>
+                <div class="success-summary__row">
+                  <span>Time Slot</span>
+                  <strong id="successTime"></strong>
+                </div>
+                <div class="success-summary__row">
+                  <span>Channel</span>
+                  <strong id="successChannel"></strong>
+                </div>
+              </div>
+
+              <!-- مرجع الحجز -->
+              <div class="success-ref">
+                <span data-i18n="success_ref">Reference: </span>
+                <strong id="bookingRef"></strong>
+              </div>
+
+              <!-- أزرار إعادة الإرسال -->
+              <div class="success-actions">
+                <p class="success-resend-label" data-i18n="success_resend">Resend booking details via:</p>
+                <div class="success-channels">
+                  <button type="button" class="btn btn--whatsapp btn--md" id="resendWhatsApp">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    WhatsApp
+                  </button>
+                  <button type="button" class="btn btn--email btn--md" id="resendEmail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Email
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn--outline btn--md" id="newBooking" data-i18n="success_new">Make Another Booking</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__inner">
+        <div class="about__visual" data-aos="fade-right">
+          <div class="about__img-wrap">
+            <img src="css/img/PHOTO-2026-11-28-14-17-35.jpg" alt="MSR Finance Team" class="about__photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+            <div class="about__photo-fallback" style="display:none">
+              <img src="css/img/Logo/Pngs/Logo-08.png" alt="MSR Finance" />
+            </div>
+          </div>
+          <div class="about__card about__card--stat">
+            <span class="about__card-num">€2B+</span>
+            <span class="about__card-label" data-i18n="about_managed">Assets Advised</span>
+          </div>
+        </div>
+        <div class="about__content" data-aos="fade-left" data-aos-delay="150">
+          <div class="section-badge" data-i18n="about_badge">About MSR Finance</div>
+          <h2 class="section-title" data-i18n="about_title">We Build Financial Confidence</h2>
+          <p data-i18n="about_p1">MSR Finance was founded with a simple mission: to make expert financial advice accessible to everyone — whether you're buying your first home, planning for retirement, or growing your business.</p>
+          <p data-i18n="about_p2">Based in The Hague, we serve clients across the Netherlands, combining deep market knowledge with a personal, multilingual approach. Our team speaks English, Dutch, and Arabic — so we can truly understand your needs.</p>
+
+          <div class="about__highlights">
+            <div class="about__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F07B28" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="about_h1">Licensed & regulated financial advisors</span>
+            </div>
+            <div class="about__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F07B28" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="about_h2">Completely independent — we work for you, not the banks</span>
+            </div>
+            <div class="about__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F07B28" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="about_h3">English, Dutch & Arabic support</span>
+            </div>
+            <div class="about__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F07B28" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-i18n="about_h4">Free initial consultation, transparent fees</span>
+            </div>
+          </div>
+
+          <div class="about__team">
+            <div class="team-member">
+              <div class="team-member__avatar">AM</div>
+              <div class="team-member__info">
+                <strong>Ahmed Mansour</strong>
+                <span data-i18n="about_cofounder">Co-Founder & Financial Advisor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-badge" data-i18n="testi_badge">Client Stories</div>
+        <h2 class="section-title" data-i18n="testi_title">What Our Clients Say</h2>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testi-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="testi1_text">"MSR Finance helped me get a mortgage as a first-time buyer in the Netherlands. The process was smooth and they explained everything clearly. Highly recommended!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MK</div>
+            <div>
+              <strong>Mohamed K.</strong>
+              <span data-i18n="testi1_role">First-Time Home Buyer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="testi2_text">"Excellent service! They saved me thousands on my tax returns and helped me understand Box 3 investments. Very professional and multilingual team."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">SV</div>
+            <div>
+              <strong>Sophie V.</strong>
+              <span data-i18n="testi2_role">Tax Client, Amsterdam</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="testi-stars">★★★★★</div>
+          <p data-i18n="testi3_text">"As a ZZP'er, managing finances was overwhelming. MSR Finance created a complete financial plan that gave me peace of mind. Worth every euro!"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RA</div>
+            <div>
+              <strong>Rania A.</strong>
+              <span data-i18n="testi3_role">Freelancer, The Hague</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__inner">
+        <div class="contact__info" data-aos="fade-right">
+          <div class="section-badge" data-i18n="contact_badge">Get in Touch</div>
+          <h2 class="section-title" data-i18n="contact_title">Let's Talk</h2>
+          <p data-i18n="contact_subtitle">Have a question or ready to start? Reach out to us through any channel.</p>
+          <div class="contact__details">
+            <div class="contact__item">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </div>
+              <div>
+                <strong data-i18n="contact_address_label">Address</strong>
+                <span>Junostraat 6, 2516BR 's-Gravenhage</span>
+              </div>
+            </div>
+            <div class="contact__item">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              </div>
+              <div>
+                <strong data-i18n="contact_phone_label">Phone</strong>
+                <a href="tel:+31622238329">+316 2223 8329</a>
+              </div>
+            </div>
+            <div class="contact__item">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong data-i18n="contact_email_label">Email</strong>
+                <a href="mailto:info@msrfinance.nl">info@msrfinance.nl</a>
+              </div>
+            </div>
+            <div class="contact__item">
+              <div class="contact__icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </div>
+              <div>
+                <strong>WhatsApp</strong>
+                <a href="https://wa.me/31622238329" target="_blank" rel="noopener">+316 2223 8329</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact__hours">
+            <h4 data-i18n="contact_hours">Working Hours</h4>
+            <div class="hours-grid">
+              <span data-i18n="hours_mon_fri">Monday – Friday</span><span>09:00 – 17:30</span>
+              <span data-i18n="hours_sat">Saturday</span><span>10:00 – 14:00</span>
+              <span data-i18n="hours_sun">Sunday</span><span data-i18n="hours_closed">Closed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Contact Form -->
+        <div class="contact__form-wrap" data-aos="fade-left" data-aos-delay="150">
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3 data-i18n="contact_form_title">Send a Quick Message</h3>
+            <div class="form-group">
+              <label for="cName" data-i18n="form_name">Full Name</label>
+              <input type="text" id="cName" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="cEmail" data-i18n="form_email">Email</label>
+              <input type="email" id="cEmail" required placeholder="your@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="cSubject" data-i18n="contact_subject">Subject</label>
+              <input type="text" id="cSubject" placeholder="Mortgage inquiry..." />
+            </div>
+            <div class="form-group">
+              <label for="cMsg" data-i18n="form_message">Message</label>
+              <textarea id="cMsg" rows="4" required placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg" data-i18n="contact_send">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <img src="css/img/Logo/Pngs/Logo-01.png" alt="MSR Finance" class="footer__logo" />
+          <p data-i18n="footer_tagline">Your trusted financial partner in the Netherlands.</p>
+          <div class="footer__social">
+            <a href="https://wa.me/31622238329" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="mailto:info@msrfinance.nl" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <a href="https://www.msrfinance.nl" target="_blank" rel="noopener" aria-label="Website">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4 data-i18n="footer_services">Services</h4>
+            <a href="#services" data-i18n="footer_mortgage">Mortgage Advisory</a>
+            <a href="#services" data-i18n="footer_planning">Financial Planning</a>
+            <a href="#services" data-i18n="footer_tax">Tax Advisory</a>
+            <a href="#services" data-i18n="footer_insurance">Insurance</a>
+            <a href="#services" data-i18n="footer_business">Business Finance</a>
+          </div>
+          <div class="footer__col">
+            <h4 data-i18n="footer_company">Company</h4>
+            <a href="#about" data-i18n="nav_about">About Us</a>
+            <a href="#booking" data-i18n="nav_booking">Book Appointment</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+            <a href="admin/index.html" data-i18n="footer_admin">Admin Portal</a>
+          </div>
+          <div class="footer__col">
+            <h4 data-i18n="footer_contact">Contact</h4>
+            <span>Junostraat 6</span>
+            <span>2516BR 's-Gravenhage</span>
+            <a href="tel:+31622238329">+316 2223 8329</a>
+            <a href="mailto:info@msrfinance.nl">info@msrfinance.nl</a>
+            <a href="https://www.msrfinance.nl" target="_blank" rel="noopener">www.msrfinance.nl</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="footerYear"></span> MSR Finance. <span data-i18n="footer_rights">All rights reserved.</span></span>
+        <div class="footer__bottom-links">
+          <a href="#" data-i18n="footer_privacy">Privacy Policy</a>
+          <a href="#" data-i18n="footer_terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/31622238329" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Main JS -->
+  <script src="js/i18n.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
